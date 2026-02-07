@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-container">
+        <div class="card">
+            <h2>Přihlášení</h2>
+            <input type="text" id="username" placeholder="Uživatelské jméno">
+            <input type="password" id="password" placeholder="Heslo">
+            <div class="buttons">
+                <button onclick="login()">Přihlásit</button>
+                <button onclick="register()" class="secondary">Registrovat</button>
+            </div>
+            <p id="auth-message"></p>
+        </div>
+    </div>
+
+    <div id="chat-container" style="display: none;">
+        <div class="header">
+            <select id="ai-model">
+                <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                <option value="gpt-4">GPT-4</option>
+                <option value="claude-2">Claude 2 (Pokud podporováno)</option>
+                <option value="mistral-7b">Mistral 7B</option>
+            </select>
+            <button onclick="logout()" class="logout-btn">Odhlásit</button>
+        </div>
+        
+        <div id="chat-box">
+            <div class="message system">Vítejte! Vyberte model a začněte psát.</div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Napište zprávu...">
+            <button onclick="sendMessage()">Odeslat</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
